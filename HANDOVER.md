@@ -2,6 +2,17 @@
 
 > 交接日期：2026-12-20 · 来源会话：DSH Go 对话《分析一下arena.ai可以进行反代》（2026-12-19 起）
 
+## 0. 交接说明（本文档交给另一台机器时使用）
+
+- **仓库是唯一事实源**：新机器上 `git clone https://github.com/JFHSHX/arena-proxy` 即得全部代码与文档
+- `arena-proxy.mjs` 零依赖，任何有 Node 的机器 `node arena-proxy.mjs` 直接可跑
+- `scripts/` 的依赖**不在仓库里**，新机器需自备：
+  - playwright-core：`npm i playwright-core`（或从原机器拷贝 node_modules）
+  - headless shell：`npx playwright install chrome-headless-shell`（或拷贝 `/root/.cache/ms-playwright/` 对应目录）
+  - cookie 文件属机密，只能人工转移，**绝不经仓库/聊天/明文传输**
+- §4「当前环境状态」只对原机器（2026-12-20 的 proot 环境）有效，新机器上无效
+- 截图 `arena-auth-chat.png` 未入库（可能含账号信息），仅存原机器 `/root/workspace/`
+
 ## 1. 一句话结论
 
 arena.ai（LMArena 更名后的 AI 竞技场，Arena Intelligence Inc.）**可以反代**。
@@ -69,7 +80,7 @@ arena.ai（LMArena 更名后的 AI 竞技场，Arena Intelligence Inc.）**可�
 4. 顺带记录：NVIDIA playground 的 API 级脚本在 `nvidia-playground-cf` 项目（已有 .nvidia.com 会话），
    与本仓库无关；其匿名聊天面板已下线迁到 /playground，若要续作需重新验证
 
-## 4. 当前环境状态（2026-12-20 交接时）
+## 4. 当前环境状态（仅原机器有效，2026-12-20 交接时）
 
 - 反代进程：**运行中**，`node arena-proxy.mjs`（PID 18493，2026-12-20 04:05 启动，127.0.0.1:8790）
 - cookie：会话有效；文件在 `/storage/emulated/0/ans/arena.ai.txt`（**机密，永不提交、不进明文/记忆**）

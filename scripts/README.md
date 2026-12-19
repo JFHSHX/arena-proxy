@@ -6,7 +6,10 @@
 | arena-auth-test.js | 注入 cookie → 验证登录墙消失、composer 出现 | 已通过（截图 arena-auth-chat.png） |
 | arena-auth-send.js | 定位输入框并尝试发送测试消息 | **未完成，有死机风险**（见 ../HANDOVER.md §3） |
 
-## 本机依赖（绝对路径）
+## 依赖说明
+
+以下路径为**原开发机**（Android proot）的绝对路径；在其他机器上需替换为本地等价物
+（安装方式见 ../HANDOVER.md §0）。
 
 - playwright-core：`/root/workspace/nvidia-playground-cf/node_modules/playwright-core`
 - headless shell：`/root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux-arm64/chrome-headless-shell`
